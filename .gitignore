@@ -1,27 +1,7 @@
-# Gradle
 .gradle/
-build/
-**/build/
-!gradle/wrapper/gradle-wrapper.jar
-
-# Local Android SDK configuration
-local.properties
-
-# Android Studio / IntelliJ
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/shelf/
+.kotlin/
+.idea/
 *.iml
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Signing credentials
+local.properties
+build/
 *.jks
-*.keystore
-
-# Secrets
-.env
-.env.*
-.idea/vcs.xml

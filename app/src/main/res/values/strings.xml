@@ -1,96 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App -->
     <string name="app_name">Smart Queue</string>
-    <string name="app_name_display">SMART QUEUE</string>
-
-    <!-- Auth -->
-    <string name="label_email">Email</string>
-    <string name="label_password">Password</string>
-    <string name="label_confirm_password">Confirm password</string>
-    <string name="label_full_name">Full name</string>
-    <string name="btn_sign_in">Sign in</string>
-    <string name="btn_create_account">Create account</string>
-    <string name="btn_sign_out">Sign out</string>
-    <string name="link_create_account">Don\'t have an account? Create one</string>
-    <string name="link_sign_in">Already have an account? Sign in</string>
-    <string name="hint_password_requirements">At least 8 characters</string>
-
-    <!-- Home -->
-    <string name="heading_choose_service">Choose a service</string>
-    <string name="label_active_token">Your active token</string>
-    <string name="label_queue_open">Open</string>
-    <string name="label_queue_closed">Queue closed</string>
-    <string name="label_people_waiting">%d people waiting</string>
-    <string name="label_est_wait_preview">Est. %s</string>
-
-    <!-- Service detail -->
-    <string name="label_queue_status">Queue status</string>
-    <string name="label_people_waiting_count">People waiting</string>
-    <string name="label_estimated_wait">Estimated wait</string>
-    <string name="disclaimer_wait_times">Wait times may change as the queue moves.</string>
-    <string name="btn_get_token">Get token</string>
-
-    <!-- My token -->
-    <string name="title_my_token">My token</string>
-    <string name="label_people_ahead">People ahead</string>
-    <string name="label_now_serving">Now serving</string>
-    <string name="label_updated_just_now">Updated just now</string>
-    <string name="label_updated_at">Updated %s</string>
-    <string name="btn_cancel_token">Cancel token</string>
-
-    <!-- Token statuses -->
-    <string name="status_waiting">Waiting</string>
-    <string name="status_called">Called</string>
-    <string name="status_serving">Serving</string>
-    <string name="status_completed">Completed</string>
-    <string name="status_skipped">Skipped</string>
-    <string name="status_cancelled">Cancelled</string>
-
-    <!-- Status messages -->
-    <string name="msg_token_called">It\'s your turn. Please go to the counter.</string>
-    <string name="msg_token_completed">Service completed.</string>
-    <string name="msg_token_skipped">Your token was skipped and is no longer in the active queue.</string>
-    <string name="msg_token_cancelled">Your token was cancelled and is no longer in the active queue.</string>
-
-    <!-- Empty / error states -->
-    <string name="empty_no_services">No services are available right now.</string>
-    <string name="empty_no_token">You haven\'t joined a queue yet.</string>
-    <string name="btn_browse_services">Browse services</string>
-    <string name="empty_admin_queue">No one is waiting.</string>
-    <string name="label_queue_closed_detail">This queue is currently closed.</string>
-    <string name="label_already_in_queue">You already have an active token for this service.</string>
-    <string name="banner_offline">Offline — queue information may be outdated</string>
-    <string name="label_loading">Loading…</string>
-
-    <!-- Cancel confirmation -->
-    <string name="dialog_cancel_token_title">Cancel token %s?</string>
-    <string name="dialog_keep_token">Keep token</string>
-    <string name="dialog_cancel_token_confirm">Cancel token</string>
-
-    <!-- Admin -->
-    <string name="title_queues">Queues</string>
-    <string name="label_waiting_count">Waiting</string>
-    <string name="label_now_serving_admin">Now serving</string>
-    <string name="btn_call_next">Call next</string>
-    <string name="btn_complete">Complete</string>
-    <string name="btn_skip">Skip</string>
-    <string name="btn_cancel">Cancel</string>
-    <string name="label_issue_time">Issued %s</string>
-
-    <!-- Profile -->
-    <string name="title_profile">Profile</string>
-    <string name="label_name">Name</string>
-
-    <!-- Navigation -->
-    <string name="nav_home">Home</string>
-    <string name="nav_my_token">My token</string>
-    <string name="nav_profile">Profile</string>
-    <string name="nav_queues">Queues</string>
-
-    <!-- Content descriptions for accessibility -->
-    <string name="cd_service_chevron">Open service details</string>
-    <string name="cd_active_token_strip">View your active token</string>
-    <string name="cd_toggle_password_visibility">Toggle password visibility</string>
-    <string name="cd_back">Navigate back</string>
+    <string name="demo_notice">Local preview · Sample queue data</string>
+    <string name="home">Home</string>
+    <string name="my_token">My token</string>
+    <string name="profile">Profile</string>
+    <string name="queues">Queues</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register">Create account</string>
+    <string name="sign_out">Sign out</string>
+    <string name="user_preview">Open customer preview</string>
+    <string name="staff_preview">Open staff preview</string>
+    <string name="demo_sign_in">Use sample credentials or open a preview directly. Use made-up details in the account form.</string>
+    <string name="demo_credentials">Sample login: user@example.com / sample123</string>
+    <string name="demo_register">This form previews registration on this device.</string>
+    <string name="name">Full name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="password_hint">Use at least 8 characters.</string>
+    <string name="name_error">Enter your full name.</string>
+    <string name="email_error">Enter a valid email address.</string>
+    <string name="password_error">Enter at least 8 characters.</string>
+    <string name="mismatch_error">Passwords must match.</string>
+    <string name="sample_login_error">Use the sample login shown above or create a preview account.</string>
+    <string name="choose_service">Choose a service</string>
+    <string name="active_token">Your active token</string>
+    <string name="token_summary">%1$s · %2$s · %3$s</string>
+    <string name="service_details">Service details</string>
+    <string name="queue_status">Queue status: %1$s</string>
+    <string name="open">Open</string>
+    <string name="closed">Queue closed</string>
+    <string name="closure">This queue is currently closed.</string>
+    <string name="people_waiting">People waiting: %1$d</string>
+    <string name="people_ahead">People ahead: %1$d</string>
+    <string name="estimate">Estimated wait: About %1$d min</string>
+    <string name="wait_note">Wait times may change as the queue moves.</string>
+    <string name="get_token">Get token</string>
+    <string name="active_exists">You already have an active token.</string>
+    <string name="view_token">View my token</string>
+    <string name="empty_token">You haven\'t joined a queue yet.</string>
+    <string name="browse_services">Browse services</string>
+    <string name="centre">College Service Centre</string>
+    <string name="now_serving">Now serving: %1$s</string>
+    <string name="preview_updated">Preview updated at %1$s</string>
+    <string name="cancel_token">Cancel token</string>
+    <string name="cancel_question">Cancel token %1$s?</string>
+    <string name="keep_token">Keep token</string>
+    <string name="called_message">It’s your turn. Please go to the counter.</string>
+    <string name="completed_message">Service completed.</string>
+    <string name="ended_message">This token is no longer in the active queue.</string>
+    <string name="waiting">Waiting</string>
+    <string name="called">Called</string>
+    <string name="completed">Completed</string>
+    <string name="skipped">Skipped</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="account_role">Account type: %1$s</string>
+    <string name="customer">Customer preview</string>
+    <string name="staff">Staff preview</string>
+    <string name="queue_details">Service queue</string>
+    <string name="waiting_count">Waiting: %1$d</string>
+    <string name="call_next">Call next</string>
+    <string name="no_tokens">No one is waiting.</string>
+    <string name="queue_tokens">Active tokens</string>
+    <string name="issued_at">Issued at %1$s</string>
+    <string name="token_actions">Actions for %1$s</string>
+    <string name="complete">Complete</string>
+    <string name="skip">Skip</string>
+    <string name="dismiss">Close</string>
+    <string name="skip_question">Skip token %1$s?</string>
+    <string name="unavailable">This action is no longer available.</string>
+    <string name="navigate_up">Navigate up</string>
 </resources>

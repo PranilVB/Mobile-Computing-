@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F8F9F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="green">#21624F</color>
+    <color name="green_dark">#174837</color>
+    <color name="text_primary">#202623</color>
+    <color name="text_secondary">#536059</color>
+    <color name="divider">#E0E6E1</color>
+    <color name="error_red">#B43E3E</color>
+    <color name="preview_background">#E3EFE7</color>
+
+    <style name="Base.Theme.SmartQueue" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/green</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        <item name="colorSecondaryContainer">@color/preview_background</item>
+        <item name="colorOnSecondaryContainer">@color/green_dark</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/text_secondary</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/green_dark</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.SmartQueue" parent="Base.Theme.SmartQueue" />
+</resources>

@@ -1,97 +1,96 @@
 package com.example.smartqueue
 
 import android.os.Bundle
-import android.view.View
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.NavController
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.setupWithNavController
+import com.example.smartqueue.data.Role
 import com.example.smartqueue.databinding.ActivityMainBinding
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
-/**
- * Single-activity host.
- * Routes to user nav or admin nav based on role stored in Firestore.
- * Bottom nav menu is set dynamically after role is determined.
- */
 class MainActivity : AppCompatActivity() {
-
+    private val viewModel: QueueViewModel by viewModels()
     private lateinit var binding: ActivityMainBinding
-    private lateinit var navController: NavController
-    private val auth = FirebaseAuth.getInstance()
-
-    // Fragments where the bottom nav should be hidden
-    private val hideNavDestinations = setOf(
-        R.id.loginFragment,
-        R.id.registerFragment,
-        R.id.serviceDetailFragment,
-        R.id.adminQueueDetailFragment
-    )
+    private val nav by lazy {
+        (supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
+    }
+    private var menuRole: Role? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val navHost = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
-        navController = navHost.navController
+        if (viewModel.account == null && nav.currentDestination?.id !in authScreens) {
+            replaceSession(R.id.login)
+        }
 
-        setupBottomNavVisibility()
-        resolveStartDestination()
-    }
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            openTab(item.itemId)
+            true
+        }
 
-    private fun setupBottomNavVisibility() {
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id in hideNavDestinations) {
-                binding.bottomNav.visibility = View.GONE
+        nav.addOnDestinationChangedListener { _, destination, arguments ->
+            val role = viewModel.account?.role
+            val serviceName = arguments?.getString("serviceId")?.let(viewModel.queue::service)?.name
+            binding.toolbar.title = serviceName ?: if (destination.id == R.id.login) {
+                getString(R.string.app_name)
             } else {
-                binding.bottomNav.visibility = View.VISIBLE
+                destination.label
             }
-        }
-    }
 
-    /**
-     * Check if user is already signed in and determine their role.
-     * Phase 1: defaults to user role for mock data preview.
-     * Phase 2: reads role from Firestore users collection.
-     */
-    private fun resolveStartDestination() {
-        val currentUser = auth.currentUser
-        if (currentUser == null) {
-            setupUserNav()
-            return
-        }
+            val canGoUp = destination.id in detailScreens
+            binding.toolbar.navigationIcon = if (canGoUp) {
+                AppCompatResources.getDrawable(this, R.drawable.ic_arrow)
+            } else {
+                null
+            }
+            binding.toolbar.navigationContentDescription = getString(R.string.navigate_up)
+            binding.toolbar.setNavigationOnClickListener { nav.navigateUp() }
 
-        // Phase 2: Read role from Firestore
-        FirebaseFirestore.getInstance()
-            .collection("users")
-            .document(currentUser.uid)
-            .get()
-            .addOnSuccessListener { doc ->
-                val role = doc.getString("role") ?: "user"
-                if (role == "admin") {
-                    setupAdminNav()
-                    navController.navigate(R.id.admin_nav)
-                } else {
-                    setupUserNav()
-                    navController.navigate(R.id.user_nav)
+            val tabs = binding.bottomNavigation
+            tabs.isVisible = destination.id in userTabs || destination.id in staffTabs
+            if (role != menuRole) {
+                tabs.menu.clear()
+                when (role) {
+                    Role.CUSTOMER -> tabs.inflateMenu(R.menu.navigation_user)
+                    Role.STAFF -> tabs.inflateMenu(R.menu.navigation_staff)
+                    null -> Unit
                 }
+                menuRole = role
             }
-            .addOnFailureListener {
-                setupUserNav()
-                navController.navigate(R.id.user_nav)
-            }
+            tabs.menu.findItem(destination.id)?.isChecked = true
+        }
     }
 
-    private fun setupUserNav() {
-        binding.bottomNav.inflateMenu(R.menu.bottom_nav_user)
-        binding.bottomNav.setupWithNavController(navController)
+    fun replaceSession(destination: Int) {
+        nav.navigate(destination, null, NavOptions.Builder().setPopUpTo(R.id.nav_graph, true).build())
     }
 
-    private fun setupAdminNav() {
-        binding.bottomNav.inflateMenu(R.menu.bottom_nav_admin)
-        binding.bottomNav.setupWithNavController(navController)
+    fun openTab(destination: Int) {
+        val start = when (viewModel.account?.role) {
+            Role.CUSTOMER -> R.id.home
+            Role.STAFF -> R.id.staff_queues
+            null -> return
+        }
+        if (nav.currentDestination?.id == destination) return
+        nav.navigate(destination, null, NavOptions.Builder()
+            .setPopUpTo(start, false)
+            .setLaunchSingleTop(true)
+            .build())
+    }
+
+    fun openService(destination: Int, id: String) {
+        nav.navigate(destination, bundleOf("serviceId" to id))
+    }
+
+    private companion object {
+        val authScreens = setOf(R.id.login, R.id.register)
+        val userTabs = setOf(R.id.home, R.id.token, R.id.profile)
+        val staffTabs = setOf(R.id.staff_queues, R.id.staff_profile)
+        val detailScreens = setOf(R.id.register, R.id.service_detail, R.id.staff_queue)
     }
 }
